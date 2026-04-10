@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CLUB PLUM 様 ヒアリングシート</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Cormorant+Garamond:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface-2: #1a1a24;
+    --border: #2a2a3a;
+    --gold: #c9a84c;
+    --gold-light: #e8d48b;
+    --gold-dim: rgba(201, 168, 76, 0.15);
+    --text: #e8e8f0;
+    --text-dim: #8888a0;
+    --accent: #7b5ea7;
+    --white: #ffffff;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-weight: 300;
+    line-height: 1.8;
+    min-height: 100vh;
+  }
+
+  /* ── Hero Header ── */
+  .hero {
+    position: relative;
+    padding: 60px 24px 48px;
+    text-align: center;
+    background: linear-gradient(180deg, #0f0f18 0%, var(--bg) 100%);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px; left: 50%; transform: translateX(-50%);
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(201,168,76,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .hero-label {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 12px;
+    letter-spacing: 6px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 5vw, 42px);
+    font-weight: 600;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 8px;
+  }
+  .hero h1 span {
+    color: var(--gold);
+  }
+  .hero-sub {
+    font-size: 14px;
+    color: var(--text-dim);
+    margin-bottom: 24px;
+  }
+  .hero-meta {
+    display: inline-flex;
+    gap: 24px;
+    font-size: 12px;
+    color: var(--text-dim);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 24px;
+    background: var(--surface);
+  }
+  .hero-meta strong {
+    color: var(--gold);
+    font-weight: 500;
+  }
+
+  /* ── Container ── */
+  .container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 0 20px 80px;
+  }
+
+  /* ── Intro ── */
+  .intro {
+    margin: 40px 0;
+    padding: 28px 32px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+    font-size: 14px;
+    color: var(--text-dim);
+    line-height: 2;
+  }
+  .intro strong {
+    color: var(--gold-light);
+    font-weight: 500;
+  }
+
+  /* ── Section ── */
+  .section {
+    margin-top: 48px;
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .section-num {
+    flex-shrink: 0;
+    width: 40px; height: 40px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--gold-dim);
+    border: 1px solid var(--gold);
+    border-radius: 10px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--gold);
+  }
+  .section-title {
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: 1px;
+  }
+  .section-desc {
+    font-size: 13px;
+    color: var(--text-dim);
+    margin: -12px 0 20px 56px;
+    line-height: 1.7;
+  }
+
+  /* ── Item List ── */
+  .item-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-left: 56px;
+  }
+  .item-list li {
+    position: relative;
+    padding: 14px 20px 14px 36px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    font-size: 14px;
+    line-height: 1.7;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .item-list li:hover {
+    border-color: var(--gold);
+    background: var(--surface-2);
+  }
+  .item-list li::before {
+    content: '◆';
+    position: absolute;
+    left: 14px; top: 15px;
+    font-size: 10px;
+    color: var(--gold);
+  }
+  .item-list .note {
+    display: block;
+    margin-top: 4px;
+    font-size: 12px;
+    color: var(--text-dim);
+    padding-left: 4px;
+  }
+  .item-list .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-right: 8px;
+    position: relative;
+    top: -1px;
+  }
+  .tag-required {
+    background: rgba(220, 60, 60, 0.15);
+    color: #e06060;
+    border: 1px solid rgba(220, 60, 60, 0.3);
+  }
+  .tag-optional {
+    background: rgba(100, 160, 220, 0.12);
+    color: #80b0d8;
+    border: 1px solid rgba(100, 160, 220, 0.25);
+  }
+
+  /* ── Divider ── */
+  .divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--border), transparent);
+    margin: 48px 0;
+  }
+
+  /* ── Footer Note ── */
+  .footer-note {
+    text-align: center;
+    padding: 32px;
+    font-size: 12px;
+    color: var(--text-dim);
+    border-top: 1px solid var(--border);
+    margin-top: 60px;
+  }
+  .footer-note .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+  }
+
+  /* ── Responsive ── */
+  @media (max-width: 600px) {
+    .hero { padding: 40px 16px 32px; }
+    .hero-meta { flex-direction: column; gap: 8px; }
+    .item-list { margin-left: 0; }
+    .section-desc { margin-left: 0; }
+    .intro { padding: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════ HERO ═══════ -->
+<div class="hero">
+  <div class="hero-label">Hearing Sheet</div>
+  <h1><span>CLUB PLUM</span> 様</h1>
+  <p class="hero-sub">Googleマイビジネス運用 ＆ イベント予約LP制作 ヒアリングシート</p>
+  <div class="hero-meta">
+    <span>作成 <strong>株式会社アップドラフト</strong></span>
+    <span>担当 <strong>山本</strong></span>
+  </div>
+</div>
+
+<div class="container">
+
+  <!-- ── INTRO ── -->
+  <div class="intro">
+    CLUB PLUM（株式会社アインナチュラル / 代表取締役 濱田和成様）へ<br>
+    <strong>Googleマイビジネス（Googleビジネスプロフィール）の運用代行</strong>と、<strong>イベント時の予約システム付きLP</strong>の制作にあたり、<br>
+    以下の情報をご提供いただけますようお願いいたします。<br>
+    <span style="color:var(--gold);">◆</span> <span class="tag tag-required">必須</span>はなるべくお早めに、<span class="tag tag-optional">任意</span>は分かる範囲でかまいません。
+  </div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  PART A : Googleマイビジネス           -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">1</div>
+      <div class="section-title">Googleビジネスプロフィール 基本情報</div>
+    </div>
+    <p class="section-desc">現在のGBP（旧Googleマイビジネス）の状態を確認させてください。</p>
+    <ul class="item-list">
+      <li>
+        <span class="tag tag-required">必須</span>
+        GBPアカウントは既にお持ちですか？（ある場合：オーナー確認済みかどうか）
+        <span class="note">→ 未取得の場合は新規作成から対応します</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        GBPの管理用Googleアカウント（Gmail）のメールアドレス
+        <span class="note">→ 管理権限の共有・招待に必要です</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        正式な店舗名の表記（日本語 / 英語）
+        <span class="note">→ 現サイト上は「CLUB PLUM」「PLUM」の表記がありますが、GBP上でどちらを使用するか</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        営業時間の詳細（曜日別の営業時間・定休日）
+        <span class="note">→ 現在：18:00〜24:00 / 月曜定休 で相違ないか確認</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        電話番号（GBP掲載用）
+        <span class="note">→ 03-6550-9655 で相違ないか確認</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        ビジネスカテゴリの希望
+        <span class="note">→ 例：「ナイトクラブ」「バー」「イベント会場」など、メイン＋サブの希望</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        店舗の紹介文（GBPの「ビジネスの説明」欄に掲載する文章の素案、またはお任せか）
+        <span class="note">→ 「銀座の20〜30代を対象としたオールミックス箱」をベースに作成可能</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">2</div>
+      <div class="section-title">写真・ビジュアル素材</div>
+    </div>
+    <p class="section-desc">GBPの写真はクリック率・来店率に直結します。できるだけ多くご提供ください。</p>
+    <ul class="item-list">
+      <li>
+        <span class="tag tag-required">必須</span>
+        店舗外観の写真（入口・看板・ビルの外観）
+        <span class="note">→ 裏コリドー内の立地がわかるものがベスト</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        店内写真（メインフロア / 1階BAR / VIPエリア）
+        <span class="note">→ 営業中の雰囲気が伝わるもの＋照明が落ちている状態の両方あると理想</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        DJブース・音響設備の写真
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        ドリンク・フードの写真
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        過去のイベント時の写真（お客様の顔が写っていないもの、または使用許可済みのもの）
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        ロゴデータ（高解像度 / PNG or AI or SVG）
+        <span class="note">→ GBPプロフィール写真・カバー写真に使用</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">3</div>
+      <div class="section-title">GBP運用方針</div>
+    </div>
+    <p class="section-desc">投稿や口コミ対応の方針を決めるためにお聞きします。</p>
+    <ul class="item-list">
+      <li>
+        <span class="tag tag-required">必須</span>
+        投稿（お知らせ・イベント告知）の頻度の希望
+        <span class="note">→ 例：週1回 / イベント毎 / お任せ</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        口コミへの返信対応はどうするか
+        <span class="note">→ 弊社で代行返信 / 内容確認後にクライアント様で返信 / すべてお任せ</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        NGワード・触れてほしくない話題はありますか
+        <span class="note">→ 例：料金の詳細は載せたくない、特定の競合名は出さない　等</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        GBPの「投稿」に掲載するクーポン・特典の有無
+        <span class="note">→ 例：GBP経由の予約でエントランス割引　等</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        月次レポート（運用報告）の送付先・希望形式
+        <span class="note">→ メール / LINE / PDF / スプレッドシート 等</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  PART B : イベント予約LP               -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">4</div>
+      <div class="section-title">イベント予約LP ─ イベント情報</div>
+    </div>
+    <p class="section-desc">LPを制作するにあたり、直近のイベント内容を教えてください。</p>
+    <ul class="item-list">
+      <li>
+        <span class="tag tag-required">必須</span>
+        対象イベント名・日時・テーマ
+        <span class="note">→ 直近で予約LPを作りたいイベントの詳細</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        イベントの料金体系（エントランス料金 / VIP料金 / 早割 等）
+        <span class="note">→ 男女別・時間帯別の料金があれば詳細をお願いします</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        定員・予約上限数
+        <span class="note">→ メインフロア300名 / 1F BAR 150名のキャパ情報は確認済み</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        出演DJ・ゲスト情報（名前・写真・SNSリンク）
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        イベントのフライヤー画像・ビジュアル素材
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        イベントは今後も定期的に開催するか（テンプレ化の要否）
+        <span class="note">→ 都度制作 or 汎用テンプレートで使い回したいか</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">5</div>
+      <div class="section-title">イベント予約LP ─ 予約システム仕様</div>
+    </div>
+    <p class="section-desc">予約フォームの項目や通知方法を決定します。</p>
+    <ul class="item-list">
+      <li>
+        <span class="tag tag-required">必須</span>
+        予約時に取得したいお客様情報
+        <span class="note">→ 例：名前 / 電話番号 / メールアドレス / 来店人数 / 希望時間帯 / VIP希望有無</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        予約通知の受け取り方法
+        <span class="note">→ メール通知 / LINE通知 / Googleスプレッドシート蓄積 / 管理画面 等</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        予約確定フロー
+        <span class="note">→ 即時自動確定 / スタッフ承認後に確定 のどちらか</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        お客様への予約確認メール・メッセージは送るか
+        <span class="note">→ 自動送信する場合、差出人名・文面の希望</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        決済機能は必要か
+        <span class="note">→ 例：事前決済（Stripe等） / 当日現地払いのみ / 一部デポジット制</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        キャンセルポリシーの有無と内容
+      </li>
+    </ul>
+  </div>
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">6</div>
+      <div class="section-title">イベント予約LP ─ デザイン・ブランド方針</div>
+    </div>
+    <p class="section-desc">LPのデザインテイストを決定するための確認です。</p>
+    <ul class="item-list">
+      <li>
+        <span class="tag tag-required">必須</span>
+        LPのデザインテイスト
+        <span class="note">→ 現サイト（ブラック×ゴールド系）を踏襲 / 新しい方向性 / お任せ</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        参考にしたいサイト・LPのURL（他店や他業種でも可）
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        LP公開先のドメイン
+        <span class="note">→ clubplum.jp のサブディレクトリ or サブドメイン / 別ドメイン / お任せ</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        SNS連携（Instagram・LINE等のリンク掲載の要否）
+        <span class="note">→ Instagram: @plum_ginza は確認済み。LINE公式アカウントのURLがあれば</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        LP上に掲載したい注意事項
+        <span class="note">→ ドレスコード・タトゥー露出禁止・年齢制限等の記載方針</span>
+      </li>
+    </ul>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ═══════════════════════════════════════ -->
+  <!--  PART C : 契約・その他                 -->
+  <!-- ═══════════════════════════════════════ -->
+
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">7</div>
+      <div class="section-title">契約・運用体制・その他</div>
+    </div>
+    <p class="section-desc">スムーズな運用開始のための確認事項です。</p>
+    <ul class="item-list">
+      <li>
+        <span class="tag tag-required">必須</span>
+        主な連絡窓口のご担当者名・連絡先（電話 / メール / LINE）
+        <span class="note">→ 代表の濱田様が直接か、別のご担当者がいらっしゃるか</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        希望する連絡手段と対応可能時間帯
+        <span class="note">→ 営業時間外の日中対応は可能か等</span>
+      </li>
+      <li>
+        <span class="tag tag-required">必須</span>
+        イベントLP完成の希望納期
+        <span class="note">→ 初回イベントの日程に合わせてバックスケジュールします</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        現在のWebサイト（clubplum.jp）の管理状況
+        <span class="note">→ サーバー / ドメイン管理者 / CMS有無（現在は静的HTML）</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        Instagram / LINE公式 / その他SNSの運用状況
+        <span class="note">→ 既存フォロワー数・投稿頻度・広告出稿の有無</span>
+      </li>
+      <li>
+        <span class="tag tag-optional">任意</span>
+        今後やりたいこと・課題に感じていること
+        <span class="note">→ 集客課題・リピーター施策・他にデジタル化したい業務等があれば</span>
+      </li>
+    </ul>
+  </div>
+
+  <!-- ── Footer ── -->
+  <div class="footer-note">
+    <div class="brand">アップドラフト × CLUB PLUM</div>
+    ご不明な点がございましたらお気軽にお問い合わせください<br>
+    株式会社アップドラフト ／ TEL: 080-6324-2932<br>
+    <span style="color:var(--gold);">ご回答は LINE・メール・電話 いずれでも承ります</span>
+  </div>
+
+</div>
+
+</body>
+</html>
