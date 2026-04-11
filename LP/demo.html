@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLUM@ Space｜銀座・裏コリドーのプレミアムイベントスペース</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;600;700&family=Noto+Sans+JP:wght@300;400;500;700&display=swap');
+
+  :root {
+    --gold: #C9A84C;
+    --gold-light: #e6d49c;
+    --dark: #0a0a0f;
+    --dark2: #111118;
+    --dark3: #1a1a24;
+    --white: #f5f5f5;
+    --gray: #999;
+    --accent: #C9A84C;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'Noto Sans JP', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(201,168,76,0.15);
+    transition: background 0.3s;
+  }
+  nav .nav-inner {
+    max-width: 1200px; margin: 0 auto;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 16px 32px;
+  }
+  nav .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 22px; font-weight: 700; color: var(--gold);
+    text-decoration: none; letter-spacing: 3px;
+  }
+  nav .logo span { font-weight: 400; font-size: 14px; color: var(--gray); margin-left: 4px; }
+  nav ul { list-style: none; display: flex; gap: 28px; }
+  nav ul li a {
+    color: var(--gray); font-size: 12px; text-decoration: none;
+    letter-spacing: 1px; text-transform: uppercase;
+    transition: color 0.3s;
+  }
+  nav ul li a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--gold); color: var(--dark) !important;
+    padding: 8px 20px; border-radius: 4px; font-weight: 500 !important;
+  }
+  .nav-cta:hover { background: var(--gold-light); }
+  .hamburger { display: none; background: none; border: none; cursor: pointer; }
+  .hamburger span { display: block; width: 24px; height: 2px; background: var(--gold); margin: 5px 0; transition: 0.3s; }
+
+  /* ===== HERO ===== */
+  .hero {
+    position: relative;
+    height: 100vh; min-height: 600px;
+    display: flex; align-items: center; justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #0a0a1a 0%, #1a0a2a 30%, #0a1a2a 70%, #0a0a1a 100%);
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 800px 400px at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%),
+      radial-gradient(ellipse 400px 600px at 30% 40%, rgba(100,60,180,0.05) 0%, transparent 60%),
+      radial-gradient(ellipse 400px 600px at 70% 60%, rgba(60,100,180,0.05) 0%, transparent 60%);
+  }
+  .hero::after {
+    content: '';
+    position: absolute; bottom: 0; left: 0; right: 0; height: 200px;
+    background: linear-gradient(to top, var(--dark), transparent);
+  }
+  .hero-content { position: relative; z-index: 2; padding: 0 24px; }
+  .hero-content .eyebrow {
+    font-size: 12px; color: var(--gold); letter-spacing: 6px;
+    text-transform: uppercase; margin-bottom: 20px;
+  }
+  .hero-content h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(40px, 7vw, 80px);
+    font-weight: 700; color: var(--white);
+    letter-spacing: 8px; line-height: 1.2;
+  }
+  .hero-content h1 em {
+    font-style: normal; color: var(--gold);
+  }
+  .hero-content .tagline {
+    font-size: 15px; color: var(--gray); margin-top: 20px;
+    letter-spacing: 2px; font-weight: 300;
+  }
+  .hero-content .hero-specs {
+    display: flex; gap: 40px; justify-content: center; margin-top: 40px;
+    flex-wrap: wrap;
+  }
+  .hero-specs .spec { text-align: center; }
+  .hero-specs .spec-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; color: var(--gold); font-weight: 700; line-height: 1;
+  }
+  .hero-specs .spec-label { font-size: 11px; color: var(--gray); margin-top: 4px; letter-spacing: 1px; }
+  .hero-btns { margin-top: 48px; display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--gold); color: var(--dark);
+    padding: 14px 40px; border: none; border-radius: 4px;
+    font-size: 14px; font-weight: 500; letter-spacing: 1px;
+    cursor: pointer; text-decoration: none; transition: 0.3s;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline {
+    background: transparent; color: var(--gold);
+    padding: 14px 40px; border: 1px solid var(--gold); border-radius: 4px;
+    font-size: 14px; font-weight: 400; letter-spacing: 1px;
+    cursor: pointer; text-decoration: none; transition: 0.3s;
+  }
+  .btn-outline:hover { background: rgba(201,168,76,0.1); }
+  .scroll-indicator {
+    position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%);
+    z-index: 2; text-align: center;
+  }
+  .scroll-indicator span { display: block; font-size: 10px; color: var(--gray); letter-spacing: 2px; margin-bottom: 8px; }
+  .scroll-line { width: 1px; height: 40px; background: linear-gradient(to bottom, var(--gold), transparent); margin: 0 auto; animation: scrollDown 2s infinite; }
+  @keyframes scrollDown { 0%{opacity:1;transform:scaleY(1)} 50%{opacity:0.5} 100%{opacity:0;transform:scaleY(0.3)} }
+
+  /* Demo banner */
+  .demo-banner {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 9999;
+    background: linear-gradient(90deg, #b8860b, #e94560, #b8860b);
+    color: #fff; text-align: center;
+    padding: 10px 16px; font-size: 12px; font-weight: 500;
+    letter-spacing: 1px; line-height: 1.6;
+  }
+  .demo-banner strong { font-weight: 700; }
+  .demo-banner + nav { top: auto; margin-top: 0; }
+  body.has-demo-banner nav { top: 58px; }
+  body.has-demo-banner .hero { margin-top: 58px; }
+
+  /* ===== SECTIONS COMMON ===== */
+  .section { padding: 100px 0; }
+  .section-inner { max-width: 1100px; margin: 0 auto; padding: 0 32px; }
+  .section-header { text-align: center; margin-bottom: 60px; }
+  .section-header .label {
+    font-size: 11px; color: var(--gold); letter-spacing: 4px;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .section-header h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 600; color: var(--white); letter-spacing: 3px;
+  }
+  .section-header p { font-size: 14px; color: var(--gray); margin-top: 16px; max-width: 600px; margin-left: auto; margin-right: auto; }
+  .divider { width: 40px; height: 1px; background: var(--gold); margin: 16px auto; }
+
+  /* ===== SCENES ===== */
+  .scenes-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .scene-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 8px;
+    padding: 36px 28px;
+    text-align: center;
+    transition: 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .scene-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    opacity: 0; transition: 0.3s;
+  }
+  .scene-card:hover { border-color: rgba(201,168,76,0.3); transform: translateY(-4px); }
+  .scene-card:hover::before { opacity: 1; }
+  .scene-icon { font-size: 36px; margin-bottom: 16px; display: block; }
+  .scene-card h3 { font-size: 16px; font-weight: 500; color: var(--white); margin-bottom: 10px; letter-spacing: 1px; }
+  .scene-card p { font-size: 13px; color: var(--gray); line-height: 1.8; }
+
+  /* ===== EQUIPMENT ===== */
+  .equip-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+  .equip-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.08);
+    border-radius: 8px;
+    padding: 32px;
+  }
+  .equip-card h3 {
+    font-size: 15px; font-weight: 500; color: var(--gold);
+    margin-bottom: 16px; letter-spacing: 1px;
+    padding-bottom: 12px; border-bottom: 1px solid rgba(201,168,76,0.15);
+  }
+  .equip-list { list-style: none; }
+  .equip-list li {
+    font-size: 13px; color: #ccc; padding: 8px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .equip-list li:last-child { border-bottom: none; }
+  .equip-list li .eq-val { color: var(--gold); font-weight: 500; font-size: 12px; }
+
+  /* ===== FLOOR ===== */
+  .floor-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+  .floor-card {
+    background: linear-gradient(160deg, var(--dark2), var(--dark3));
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 8px;
+    padding: 32px 24px;
+    text-align: center;
+  }
+  .floor-card .floor-icon { font-size: 32px; margin-bottom: 12px; }
+  .floor-card h3 { font-size: 15px; color: var(--white); margin-bottom: 8px; font-weight: 500; }
+  .floor-card p { font-size: 12px; color: var(--gray); line-height: 1.8; }
+  .capacity-bar {
+    display: flex; justify-content: center; gap: 48px; margin-top: 48px;
+    flex-wrap: wrap;
+  }
+  .cap-item { text-align: center; }
+  .cap-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .cap-unit { font-size: 16px; color: var(--gold); }
+  .cap-label { font-size: 13px; color: var(--gray); margin-top: 4px; }
+
+  /* ===== PLANS ===== */
+  .plans-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+  }
+  .plan-card {
+    background: var(--dark2);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 8px;
+    padding: 36px 28px;
+    text-align: center;
+    position: relative;
+    transition: 0.3s;
+  }
+  .plan-card:hover { border-color: rgba(201,168,76,0.3); }
+  .plan-card.featured { border-color: var(--gold); }
+  .plan-card.featured::before {
+    content: 'POPULAR';
+    position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+    background: var(--gold); color: var(--dark); font-size: 10px;
+    padding: 4px 16px; border-radius: 0 0 6px 6px; letter-spacing: 2px; font-weight: 700;
+  }
+  .plan-card .plan-icon { font-size: 28px; margin-bottom: 16px; }
+  .plan-card h3 { font-size: 18px; color: var(--white); margin-bottom: 8px; font-weight: 500; }
+  .plan-card .plan-for { font-size: 12px; color: var(--gold); margin-bottom: 20px; letter-spacing: 1px; }
+  .plan-card ul { list-style: none; text-align: left; margin-bottom: 24px; }
+  .plan-card ul li { font-size: 13px; color: #bbb; padding: 6px 0; border-bottom: 1px solid rgba(255,255,255,0.04); }
+  .plan-card ul li::before { content: '+ '; color: var(--gold); font-weight: 700; }
+  .plan-card .plan-note { font-size: 12px; color: var(--gray); margin-top: auto; }
+
+  /* ===== FLOW ===== */
+  .flow-steps {
+    display: flex; gap: 0; justify-content: center; flex-wrap: wrap;
+  }
+  .flow-step {
+    flex: 1; min-width: 200px; max-width: 260px;
+    text-align: center; padding: 32px 20px;
+    position: relative;
+  }
+  .flow-step::after {
+    content: '';
+    position: absolute; top: 48px; right: -16px;
+    width: 32px; height: 1px; background: var(--gold);
+  }
+  .flow-step:last-child::after { display: none; }
+  .flow-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 42px; color: var(--gold); font-weight: 700;
+    opacity: 0.6; line-height: 1;
+  }
+  .flow-step h4 { font-size: 14px; color: var(--white); margin: 12px 0 8px; font-weight: 500; }
+  .flow-step p { font-size: 12px; color: var(--gray); }
+
+  /* ===== ACCESS ===== */
+  .access-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: start;
+  }
+  .access-info h3 { font-size: 16px; color: var(--gold); margin-bottom: 20px; font-weight: 500; }
+  .access-info dl { display: grid; grid-template-columns: 80px 1fr; gap: 12px 16px; }
+  .access-info dt { font-size: 12px; color: var(--gray); letter-spacing: 1px; }
+  .access-info dd { font-size: 14px; color: #ccc; }
+  .map-placeholder {
+    background: var(--dark3);
+    border: 1px solid rgba(201,168,76,0.1);
+    border-radius: 8px;
+    height: 320px;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  .map-placeholder iframe { width: 100%; height: 100%; border: none; border-radius: 8px; }
+
+  /* ===== CTA ===== */
+  .cta-section {
+    background: linear-gradient(135deg, #1a0a2a, #0a1a2a);
+    padding: 80px 0;
+    text-align: center;
+    position: relative;
+  }
+  .cta-section::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 600px 300px at 50% 50%, rgba(201,168,76,0.08) 0%, transparent 70%);
+  }
+  .cta-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(24px, 4vw, 36px);
+    color: var(--white); letter-spacing: 3px;
+    position: relative;
+  }
+  .cta-section p {
+    font-size: 14px; color: var(--gray); margin-top: 16px;
+    position: relative;
+  }
+  .cta-section .hero-btns { position: relative; }
+  .cta-tel {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; color: var(--gold); margin-top: 24px;
+    letter-spacing: 2px; position: relative;
+    text-decoration: none; display: inline-block;
+  }
+  .cta-tel small { display: block; font-family: 'Noto Sans JP', sans-serif; font-size: 11px; color: var(--gray); margin-top: 4px; }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: var(--dark);
+    border-top: 1px solid rgba(201,168,76,0.1);
+    padding: 40px 0;
+    text-align: center;
+  }
+  footer .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px; color: var(--gold); letter-spacing: 3px;
+  }
+  footer p { font-size: 11px; color: #555; margin-top: 12px; }
+  footer .back-link { display: inline-block; margin-top: 16px; font-size: 12px; color: var(--gray); text-decoration: none; border-bottom: 1px solid var(--gray); }
+  footer .back-link:hover { color: var(--gold); border-color: var(--gold); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav ul { display: none; }
+    .hamburger { display: block; }
+    .scenes-grid, .plans-grid, .floor-cards { grid-template-columns: 1fr; }
+    .equip-grid { grid-template-columns: 1fr; }
+    .access-grid { grid-template-columns: 1fr; }
+    .flow-steps { flex-direction: column; align-items: center; }
+    .flow-step::after { display: none; }
+    .hero-specs { gap: 24px; }
+    .capacity-bar { gap: 32px; }
+    nav .nav-inner { padding: 12px 20px; }
+    .section { padding: 60px 0; }
+  }
+</style>
+</head>
+<body class="has-demo-banner">
+
+<!-- DEMO BANNER -->
+<div class="demo-banner">
+  <strong>DEMO</strong>｜本ページは構成・訴求ポイント確認用のデモです。画像・写真・最終デザインは内容確定後に制作いたします。
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">PLUM<span>@ Space</span></a>
+    <ul>
+      <li><a href="#scenes">ご利用シーン</a></li>
+      <li><a href="#equipment">設備</a></li>
+      <li><a href="#plans">料金プラン</a></li>
+      <li><a href="#access">アクセス</a></li>
+      <li><a href="#contact" class="nav-cta">お問い合わせ</a></li>
+    </ul>
+    <button class="hamburger" onclick="this.classList.toggle('active')">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="eyebrow">Premium Event Space in Ginza</p>
+    <h1>PLUM <em>@</em> Space</h1>
+    <p class="tagline">銀座・裏コリドーのプレミアムイベントスペース</p>
+    <div class="hero-specs">
+      <div class="spec">
+        <div class="spec-num">350</div>
+        <div class="spec-label">MAX CAPACITY</div>
+      </div>
+      <div class="spec">
+        <div class="spec-num">200"</div>
+        <div class="spec-label">PROJECTOR x4</div>
+      </div>
+      <div class="spec">
+        <div class="spec-num">4</div>
+        <div class="spec-label">STAGES</div>
+      </div>
+    </div>
+    <div class="hero-btns">
+      <a href="#contact" class="btn-primary">空き状況を確認する</a>
+      <a href="#scenes" class="btn-outline">詳しく見る</a>
+    </div>
+  </div>
+  <div class="scroll-indicator">
+    <span>SCROLL</span>
+    <div class="scroll-line"></div>
+  </div>
+</section>
+
+<!-- SCENES -->
+<section class="section" id="scenes" style="background: var(--dark);">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="label">Usage Scenes</p>
+      <h2>ご利用シーン</h2>
+      <div class="divider"></div>
+      <p>多彩な用途に対応できる、銀座最大級のイベントスペース</p>
+    </div>
+    <div class="scenes-grid">
+      <div class="scene-card">
+        <span class="scene-icon">&#127880;</span>
+        <h3>結婚式 二次会</h3>
+        <p>華やかなLED演出と充実の音響で、一生の思い出に残るウェディングパーティーを。飲み放題＋フードのコースプランをご用意。</p>
+      </div>
+      <div class="scene-card">
+        <span class="scene-icon">&#127970;</span>
+        <h3>企業パーティー</h3>
+        <p>周年記念・懇親会・社内イベントに。着席100名対応、200インチプロジェクターでプレゼンテーションも可能です。</p>
+      </div>
+      <div class="scene-card">
+        <span class="scene-icon">&#127909;</span>
+        <h3>撮影・ロケ</h3>
+        <p>ドラマ・MV・CM撮影に最適。大型LEDパネルやステージなど、多彩な撮影環境を時間貸しでご利用いただけます。</p>
+      </div>
+      <div class="scene-card">
+        <span class="scene-icon">&#127908;</span>
+        <h3>ライブ・イベント</h3>
+        <p>アイドルライブ、DJイベント、クラブイベントに。ステージ4台・DJブース・本格音響を完備した理想的な箱。</p>
+      </div>
+      <div class="scene-card">
+        <span class="scene-icon">&#128131;</span>
+        <h3>スクール</h3>
+        <p>DJスクール・ダンススクールの会場として。ミラーボール、大型ミラー、本格音響が揃った最高の練習環境。</p>
+      </div>
+      <div class="scene-card">
+        <span class="scene-icon">&#127942;</span>
+        <h3>パブリックビューイング</h3>
+        <p>約200インチプロジェクター4面の大迫力映像で、スポーツ観戦やライブ配信を最大350名で楽しめます。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EQUIPMENT -->
+<section class="section" id="equipment" style="background: var(--dark2);">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="label">Equipment</p>
+      <h2>充実の設備</h2>
+      <div class="divider"></div>
+      <p>プロ仕様の映像・音響設備を全て完備。追加機材不要でイベントを開催できます</p>
+    </div>
+    <div class="equip-grid">
+      <div class="equip-card">
+        <h3>映像設備</h3>
+        <ul class="equip-list">
+          <li>プロジェクター（約200インチ）<span class="eq-val">x 4面</span></li>
+          <li>LED パネル（DJブース上部）<span class="eq-val">x 1枚</span></li>
+          <li>LED パネル（DJブース下部）<span class="eq-val">x 1枚</span></li>
+          <li>テラス外側モニター<span class="eq-val">x 3枚</span></li>
+          <li>VIPルーム モニター<span class="eq-val">x 2枚</span></li>
+        </ul>
+      </div>
+      <div class="equip-card">
+        <h3>音響・マイク設備</h3>
+        <ul class="equip-list">
+          <li>ワイヤレスマイク<span class="eq-val">x 2本</span></li>
+          <li>ワイヤードマイク<span class="eq-val">x 2本</span></li>
+          <li>ブームマイクスタンド<span class="eq-val">x 2本</span></li>
+          <li>DJブース<span class="eq-val">完備</span></li>
+          <li>クラブサウンドシステム<span class="eq-val">完備</span></li>
+        </ul>
+      </div>
+      <div class="equip-card">
+        <h3>ステージ・演出</h3>
+        <ul class="equip-list">
+          <li>ステージ（W1.5m × H68cm）<span class="eq-val">x 4台</span></li>
+          <li>パーテーション<span class="eq-val">複数台</span></li>
+          <li>ミラーボール<span class="eq-val">設置済</span></li>
+        </ul>
+      </div>
+      <div class="equip-card">
+        <h3>VIP・その他</h3>
+        <ul class="equip-list">
+          <li>VIPルーム（個室）<span class="eq-val">完備</span></li>
+          <li>カラオケ<span class="eq-val">完備</span></li>
+          <li>控室（カーテン仕切り）<span class="eq-val">利用可</span></li>
+          <li>ハイテーブル・ソファー席<span class="eq-val">設置済</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FLOOR / CAPACITY -->
+<section class="section" id="floor" style="background: var(--dark);">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="label">Floor & Capacity</p>
+      <h2>フロア構成</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="floor-cards">
+      <div class="floor-card">
+        <div class="floor-icon">&#127967;</div>
+        <h3>メインフロア</h3>
+        <p>200インチプロジェクター4面、DJブース、ステージを備えた大空間。立食350名、着席100名まで対応。</p>
+      </div>
+      <div class="floor-card">
+        <div class="floor-icon">&#127796;</div>
+        <h3>テラスフロア</h3>
+        <p>1階＆上階の2フロア構成。屋外モニター3枚、ハイテーブル・ソファー席完備。独立した貸切利用も可能。</p>
+      </div>
+      <div class="floor-card">
+        <div class="floor-icon">&#128081;</div>
+        <h3>VIPルーム</h3>
+        <p>完全個室のプライベート空間。モニター2枚、カラオケ完備。カーテン付きで控室としても活用可能。</p>
+      </div>
+    </div>
+    <div class="capacity-bar">
+      <div class="cap-item">
+        <div class="cap-num">350<span class="cap-unit">名</span></div>
+        <div class="cap-label">立食パーティー</div>
+      </div>
+      <div class="cap-item">
+        <div class="cap-num">100<span class="cap-unit">名</span></div>
+        <div class="cap-label">着席スタイル</div>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:12px; color:#666; margin-top:16px;">※ 100名以上の着席をご希望の場合は別途お問い合わせください</p>
+  </div>
+</section>
+
+<!-- PLANS -->
+<section class="section" id="plans" style="background: var(--dark2);">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="label">Plans</p>
+      <h2>料金プラン</h2>
+      <div class="divider"></div>
+      <p>ご利用目的に合わせた3つのプランをご用意しています</p>
+    </div>
+    <div class="plans-grid">
+      <div class="plan-card">
+        <div class="plan-icon">&#9202;</div>
+        <h3>時間貸しプラン</h3>
+        <p class="plan-for">撮影・ロケ・リハーサル向け</p>
+        <ul>
+          <li>1時間単位でのご利用</li>
+          <li>全設備利用可</li>
+          <li>スタッフサポート付き</li>
+          <li>搬入出時間相談可</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="width:100%; display:block;">料金を問い合わせる</a>
+      </div>
+      <div class="plan-card featured">
+        <div class="plan-icon">&#127878;</div>
+        <h3>パーティープラン</h3>
+        <p class="plan-for">結婚式二次会・企業パーティー向け</p>
+        <ul>
+          <li>飲み放題 + フード付きコース</li>
+          <li>立食 / 着席選択可</li>
+          <li>各種演出設備込み</li>
+          <li>プランナー相談可</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="width:100%; display:block;">料金を問い合わせる</a>
+      </div>
+      <div class="plan-card">
+        <div class="plan-icon">&#127925;</div>
+        <h3>イベント利用プラン</h3>
+        <p class="plan-for">ライブ・イベント・PV向け</p>
+        <ul>
+          <li>箱貸し（時間帯別料金）</li>
+          <li>ステージ・DJ機材込み</li>
+          <li>音響・照明オペレーション可</li>
+          <li>チケット制イベント対応可</li>
+        </ul>
+        <a href="#contact" class="btn-primary" style="width:100%; display:block;">料金を問い合わせる</a>
+      </div>
+    </div>
+    <p style="text-align:center; font-size:12px; color:#555; margin-top:24px;">※ 対応曜日・時間帯はプランにより異なります。金曜日の営業時間帯はご利用いただけません。</p>
+  </div>
+</section>
+
+<!-- FLOW -->
+<section class="section" style="background: var(--dark);">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="label">Flow</p>
+      <h2>ご利用の流れ</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="flow-steps">
+      <div class="flow-step">
+        <div class="flow-num">01</div>
+        <h4>お問い合わせ</h4>
+        <p>フォームまたはお電話にてご連絡ください。ご利用目的・日時・人数をお伝えください。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">02</div>
+        <h4>内見・お打合せ</h4>
+        <p>実際の会場をご覧いただきながら、設備やレイアウト、演出についてご相談いただけます。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">03</div>
+        <h4>ご契約</h4>
+        <p>プラン・お見積りにご納得いただけましたらご契約。お支払い方法もご相談可能です。</p>
+      </div>
+      <div class="flow-step">
+        <div class="flow-num">04</div>
+        <h4>イベント当日</h4>
+        <p>スタッフが設営からオペレーションまでサポート。最高のイベントをお楽しみください。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACCESS -->
+<section class="section" id="access" style="background: var(--dark2);">
+  <div class="section-inner">
+    <div class="section-header">
+      <p class="label">Access</p>
+      <h2>アクセス</h2>
+      <div class="divider"></div>
+    </div>
+    <div class="access-grid">
+      <div class="access-info">
+        <h3>PLUM@ Space</h3>
+        <dl>
+          <dt>住所</dt>
+          <dd>〒100-0011<br>東京都千代田区内幸町1-6-5<br>裏コリドー内</dd>
+          <dt>電話</dt>
+          <dd>03-6550-9655</dd>
+          <dt>最寄駅</dt>
+          <dd>JR 新橋駅 徒歩3分<br>東京メトロ 銀座駅 徒歩5分<br>都営三田線 内幸町駅 徒歩1分</dd>
+          <dt>営業</dt>
+          <dd>イベント利用: 曜日・時間帯応相談<br>※ 金曜営業時間帯を除く</dd>
+        </dl>
+      </div>
+      <div class="map-placeholder">
+        <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3241.2!2d139.757!3d35.670!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x60188bf5b0cfffff%3A0x0!2z5p2x5Lqs6YO95Y2D5Luj55Sw5Yy65YaF5bm455S6MS02LTU!5e0!3m2!1sja!2sjp!4v1700000000000" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="section-inner">
+    <h2>まずはお気軽にご相談ください</h2>
+    <p>空き状況の確認・内見のご予約・お見積りなど、<br>お電話またはフォームにてお問い合わせください。</p>
+    <a href="tel:03-6550-9655" class="cta-tel">
+      03-6550-9655
+      <small>受付時間 : 平日 12:00 - 20:00</small>
+    </a>
+    <div class="hero-btns" style="margin-top:32px;">
+      <a href="#" class="btn-primary">お問い合わせフォーム</a>
+      <a href="#" class="btn-outline">資料をダウンロード</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">PLUM@ Space</div>
+  <p>&copy; 2026 PLUM@ Space. All Rights Reserved.　運営: 株式会社アインナチュラル</p>
+  <a href="./index.html" class="back-link">← 設計書に戻る</a>
+</footer>
+
+</body>
+</html>

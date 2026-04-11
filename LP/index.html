@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PLUM@ Space｜LP設計図（クライアント説明用）</title>
+<style>
+  :root {
+    --gold: #C9A84C;
+    --dark: #1a1a2e;
+    --darker: #0f0f1a;
+    --card: #16213e;
+    --text: #e0e0e0;
+    --accent: #e94560;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', 'Hiragino Sans', 'Yu Gothic', sans-serif; background: var(--darker); color: var(--text); line-height: 1.8; }
+  .container { max-width: 960px; margin: 0 auto; padding: 0 24px; }
+
+  /* Header */
+  header { background: var(--dark); border-bottom: 3px solid var(--gold); padding: 32px 0; text-align: center; }
+  header h1 { font-size: 28px; color: var(--gold); letter-spacing: 2px; }
+  header p.sub { font-size: 14px; color: #999; margin-top: 8px; }
+  .badge { display: inline-block; background: var(--accent); color: #fff; font-size: 11px; padding: 4px 14px; border-radius: 20px; margin-top: 12px; letter-spacing: 1px; }
+
+  /* Section */
+  section { padding: 48px 0; border-bottom: 1px solid #2a2a4a; }
+  section:last-of-type { border-bottom: none; }
+  h2 { font-size: 22px; color: var(--gold); margin-bottom: 8px; display: flex; align-items: center; gap: 10px; }
+  h2 .num { background: var(--gold); color: var(--darker); width: 32px; height: 32px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 14px; font-weight: bold; flex-shrink: 0; }
+  h3 { font-size: 16px; color: #ccc; margin: 20px 0 8px; border-left: 3px solid var(--gold); padding-left: 12px; }
+  p, li { font-size: 14px; color: var(--text); }
+  ul { padding-left: 20px; }
+  li { margin-bottom: 6px; }
+
+  /* Card grid */
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 16px; }
+  .card { background: var(--card); border: 1px solid #2a2a4a; border-radius: 12px; padding: 20px; }
+  .card h4 { color: var(--gold); font-size: 15px; margin-bottom: 8px; }
+  .card p, .card li { font-size: 13px; color: #bbb; }
+
+  /* Table */
+  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 13px; }
+  th, td { padding: 10px 14px; text-align: left; border: 1px solid #2a2a4a; }
+  th { background: var(--card); color: var(--gold); font-weight: 600; }
+  td { color: #ccc; }
+
+  /* Wireframe */
+  .wireframe { background: var(--card); border: 2px dashed #3a3a5a; border-radius: 12px; padding: 0; margin-top: 20px; overflow: hidden; }
+  .wf-section { padding: 20px 24px; border-bottom: 1px dashed #3a3a5a; position: relative; }
+  .wf-section:last-child { border-bottom: none; }
+  .wf-label { position: absolute; top: 8px; right: 12px; font-size: 10px; color: var(--gold); background: rgba(201,168,76,0.15); padding: 2px 8px; border-radius: 4px; }
+  .wf-section h5 { font-size: 14px; color: #fff; margin-bottom: 4px; }
+  .wf-section p { font-size: 12px; color: #888; }
+  .wf-hero { background: linear-gradient(135deg, #1a1a2e 0%, #2a1a3e 100%); padding: 40px 24px; text-align: center; }
+  .wf-hero h5 { font-size: 20px; }
+  .wf-cta { background: var(--accent); color: #fff; border: none; padding: 8px 24px; border-radius: 6px; font-size: 12px; margin-top: 8px; display: inline-block; }
+
+  /* Source quote */
+  .source { background: #1a1a30; border-left: 3px solid var(--accent); padding: 12px 16px; margin: 12px 0; border-radius: 0 8px 8px 0; font-size: 13px; color: #aaa; }
+  .source strong { color: var(--accent); }
+
+  /* CTA link */
+  .demo-link { display: block; text-align: center; margin: 40px 0; }
+  .demo-link a { background: linear-gradient(135deg, var(--gold), #e6c35c); color: var(--darker); font-size: 18px; font-weight: bold; padding: 16px 48px; border-radius: 50px; text-decoration: none; letter-spacing: 1px; transition: transform 0.2s; display: inline-block; }
+  .demo-link a:hover { transform: scale(1.05); }
+
+  /* Footer */
+  footer { text-align: center; padding: 32px 0; font-size: 12px; color: #555; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    header h1 { font-size: 20px; }
+    h2 { font-size: 18px; }
+    .cards { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1>PLUM@ Space｜ランディングページ設計書</h1>
+    <p class="sub">イベントスペース貸切LP 制作プラン</p>
+    <span class="badge">CONFIDENTIAL - クライアント提案資料</span>
+  </div>
+</header>
+
+<div class="container">
+
+<!-- ============================== -->
+<section style="padding: 32px 0 16px;">
+  <div style="background: linear-gradient(135deg, rgba(233,69,96,0.12), rgba(201,168,76,0.12)); border: 1px solid rgba(233,69,96,0.3); border-radius: 10px; padding: 24px 28px;">
+    <h2 style="font-size: 16px; color: var(--accent); margin-bottom: 12px; display: block;"><span style="margin-right: 8px;">&#9888;</span> 本資料について</h2>
+    <p style="font-size: 13px; color: #ccc; line-height: 2;">
+      本資料は<strong style="color: #fff;">LP（ランディングページ）の構成・訴求ポイントをご確認いただくためのもの</strong>です。<br>
+      以下の点についてご確認・フィードバックをお願いいたします。
+    </p>
+    <ul style="margin: 12px 0 16px 8px; font-size: 13px; color: #ccc; line-height: 2.2;">
+      <li><strong style="color: var(--gold);">訴求ポイント：</strong>掲載する利用シーン・設備情報・料金体系の方向性に過不足はないか</li>
+      <li><strong style="color: var(--gold);">ページ構成：</strong>セクションの順序・構成は適切か</li>
+      <li><strong style="color: var(--gold);">テキスト内容：</strong>キャッチコピーや説明文のトーン・表現は問題ないか</li>
+    </ul>
+    <p style="font-size: 13px; color: #999; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px; line-height: 2;">
+      <strong style="color: #ccc;">※ 画像・写真の貼り付け、配色・フォント等の最終デザインは、本内容ご確認後に別途制作いたします。</strong><br>
+      ※ デモLPも同様に構成確認用です。現在のビジュアルは仮のものです。
+    </p>
+  </div>
+</section>
+
+<!-- ============================== -->
+<section>
+  <h2><span class="num">1</span>プロジェクト概要</h2>
+  <p>現在「CLUB PLUM」として運営中のナイトクラブを、<strong>イベントスペース貸切事業</strong>として別ブランド展開するためのランディングページを制作します。</p>
+
+  <h3>ブランド方針</h3>
+  <div class="source">
+    <strong>録音データより：</strong>「店名はクラブと完全に切り離す。PLUM@ Space」
+  </div>
+  <ul>
+    <li><strong>LP用ブランド名：</strong>PLUM@ Space</li>
+    <li><strong>コンセプト：</strong>銀座・裏コリドーの大型イベントスペース（クラブのイメージを排除）</li>
+    <li><strong>現HP（clubplum.jp）との関係：</strong>完全に独立したLPとして運用。相互リンクは設けない方針</li>
+  </ul>
+
+  <h3>ターゲット利用シーン（録音データより抽出）</h3>
+  <div class="cards">
+    <div class="card">
+      <h4>結婚式 二次会</h4>
+      <p>飲み放題＋フード付きコースで対応。着席100名まで可能。華やかな演出設備が強み。</p>
+    </div>
+    <div class="card">
+      <h4>企業パーティー</h4>
+      <p>懇親会・周年パーティー・社内イベント等。飲み放題コースプランで対応。</p>
+    </div>
+    <div class="card">
+      <h4>撮影・ロケ</h4>
+      <p>ドラマ・MV・CM等の撮影。時間貸しプランで対応。大型LEDやステージが撮影向き。</p>
+    </div>
+    <div class="card">
+      <h4>ライブ・クラブイベント</h4>
+      <p>アイドルライブ、DJイベント等。箱貸し（イベント用）プランで対応。ステージ4台完備。</p>
+    </div>
+    <div class="card">
+      <h4>スクール利用</h4>
+      <p>DJスクール、ダンススクール。ミラーボール・音響完備の環境を活用。</p>
+    </div>
+    <div class="card">
+      <h4>パブリックビューイング</h4>
+      <p>約200インチプロジェクター4面で大迫力の観戦体験。需要拡大中。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== -->
+<section>
+  <h2><span class="num">2</span>料金体系（3パターン構成）</h2>
+  <div class="source">
+    <strong>録音データより：</strong>「時間貸しのバージョンと、イベント用の箱貸しと、飲み放題フード付きコース。3パターン準備してます」
+  </div>
+
+  <table>
+    <tr>
+      <th>プラン名</th>
+      <th>想定用途</th>
+      <th>課金形態</th>
+      <th>備考</th>
+    </tr>
+    <tr>
+      <td><strong>時間貸しプラン</strong></td>
+      <td>撮影・ロケ・リハーサル</td>
+      <td>1時間あたり料金</td>
+      <td>ドリンク/フードなし</td>
+    </tr>
+    <tr>
+      <td><strong>イベント利用プラン</strong></td>
+      <td>ライブ・クラブイベント・PV</td>
+      <td>箱貸し（時間帯別）</td>
+      <td>音響・照明・ステージ込み</td>
+    </tr>
+    <tr>
+      <td><strong>パーティープラン</strong></td>
+      <td>結婚式二次会・企業パーティー</td>
+      <td>コース制（飲み放題+フード）</td>
+      <td>着席/立食選択可</td>
+    </tr>
+  </table>
+  <p style="margin-top:12px; font-size:13px; color:#888;">※ 具体的な金額は別途データにて共有予定。曜日により対応可否あり（金曜の営業時間帯はNG）</p>
+</section>
+
+<!-- ============================== -->
+<section>
+  <h2><span class="num">3</span>訴求すべき設備・スペック</h2>
+  <div class="cards">
+    <div class="card">
+      <h4>映像設備</h4>
+      <ul>
+        <li>約200インチ プロジェクター × 4面</li>
+        <li>LEDパネル（DJブース上下 各1枚）</li>
+        <li>テラス外側モニター × 3枚</li>
+        <li>VIPルーム モニター × 2枚</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>音響・演出設備</h4>
+      <ul>
+        <li>ワイヤレスマイク × 2本</li>
+        <li>ワイヤードマイク × 2本</li>
+        <li>ブームマイクスタンド × 2本</li>
+        <li>ミラーボール完備</li>
+        <li>DJブース完備</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>ステージ・什器</h4>
+      <ul>
+        <li>ステージ（1m50 × 高さ68cm）× 4台</li>
+        <li>パーテーション（ステージ囲い可）</li>
+        <li>ハイテーブル・ソファー席</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h4>フロア構成</h4>
+      <ul>
+        <li>メインフロア（立食350名/着席100名）</li>
+        <li>1階テラスフロア（屋外モニター付）</li>
+        <li>上階テラスフロア（貸切対応可）</li>
+        <li>VIPルーム（個室・カラオケ・カーテン付）</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== -->
+<section>
+  <h2><span class="num">4</span>キャパシティ</h2>
+  <table>
+    <tr><th>形式</th><th>収容人数</th><th>備考</th></tr>
+    <tr><td>立食</td><td><strong>最大 350名</strong></td><td>メインフロア</td></tr>
+    <tr><td>着席</td><td><strong>最大 100名</strong></td><td>100名以上は要相談</td></tr>
+  </table>
+  <div class="source">
+    <strong>録音データより：</strong>「カーテンがあるので控室として使ったりもできますのでプライバシーも守れます」
+  </div>
+</section>
+
+<!-- ============================== -->
+<section>
+  <h2><span class="num">5</span>LP ページ構成（ワイヤーフレーム）</h2>
+  <p>以下の構成でLPを制作します。スクロール型の1ページ構成です。</p>
+
+  <div class="wireframe">
+    <div class="wf-section wf-hero">
+      <span class="wf-label">SECTION 01</span>
+      <h5>PLUM@ Space</h5>
+      <p>銀座・裏コリドーのプレミアムイベントスペース</p>
+      <p style="font-size:11px; color:#666; margin-top:8px;">フルスクリーン背景画像 + キャッチコピー + CTAボタン</p>
+      <span class="wf-cta">お問い合わせ・空き状況を確認</span>
+    </div>
+    <div class="wf-section">
+      <span class="wf-label">SECTION 02</span>
+      <h5>ご利用シーン</h5>
+      <p>6つの利用シーンをカード形式で表示（結婚式二次会/企業パーティー/撮影ロケ/ライブ・イベント/スクール/パブリックビューイング）</p>
+    </div>
+    <div class="wf-section">
+      <span class="wf-label">SECTION 03</span>
+      <h5>設備紹介</h5>
+      <p>写真ギャラリー＋主要設備リスト。200インチプロジェクター、LEDパネル、ステージ等をビジュアルで訴求</p>
+    </div>
+    <div class="wf-section">
+      <span class="wf-label">SECTION 04</span>
+      <h5>フロアマップ</h5>
+      <p>メインフロア / テラス / VIPルーム の構成図。キャパシティ情報も併記</p>
+    </div>
+    <div class="wf-section">
+      <span class="wf-label">SECTION 05</span>
+      <h5>料金プラン</h5>
+      <p>3プラン（時間貸し/イベント利用/パーティー）をタブまたはカード切替で表示</p>
+    </div>
+    <div class="wf-section">
+      <span class="wf-label">SECTION 06</span>
+      <h5>ご利用の流れ</h5>
+      <p>STEP 1〜4のフロー図（お問い合わせ → 内見・打合せ → ご契約 → 当日）</p>
+    </div>
+    <div class="wf-section">
+      <span class="wf-label">SECTION 07</span>
+      <h5>アクセス</h5>
+      <p>Google Map埋め込み＋住所・最寄駅情報。〒100-0011 東京都千代田区内幸町1-6-5 裏コリドー内</p>
+    </div>
+    <div class="wf-section" style="background: rgba(233,69,96,0.1);">
+      <span class="wf-label">SECTION 08</span>
+      <h5>お問い合わせ / 空き状況確認</h5>
+      <p>フォーム（お名前/連絡先/利用目的/希望日時/人数）+ 電話番号表示</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============================== -->
+<section>
+  <h2><span class="num">6</span>デザイン方針</h2>
+  <ul>
+    <li><strong>トーン：</strong>高級感・洗練されたイベントスペース（クラブ感を排除）</li>
+    <li><strong>カラー：</strong>ブラック × ゴールドをベースに、清潔感のあるホワイトをアクセントに</li>
+    <li><strong>フォント：</strong>英語はセリフ系、日本語はゴシック系で上品さを演出</li>
+    <li><strong>写真：</strong>イベント設営時の写真を中心に（クラブ営業時の写真は使用しない）</li>
+    <li><strong>レスポンシブ：</strong>スマートフォンファースト設計</li>
+  </ul>
+  <div class="source">
+    <strong>録音データより：</strong>「どういったデザイン構成にするかも、別のサイトのモデルを別途送る」<br>
+    → クライアントからデザイン参考サイトの共有待ち
+  </div>
+</section>
+
+<!-- ============================== -->
+<section>
+  <h2><span class="num">7</span>残確認事項</h2>
+  <table>
+    <tr><th>#</th><th>確認事項</th><th>ステータス</th></tr>
+    <tr><td>1</td><td>各プランの具体的な料金</td><td>別途データ共有待ち</td></tr>
+    <tr><td>2</td><td>デザイン参考サイト</td><td>クライアントから共有待ち</td></tr>
+    <tr><td>3</td><td>イベント設営時の写真素材</td><td>未取得</td></tr>
+    <tr><td>4</td><td>対応可能曜日・時間帯の詳細</td><td>金曜NG以外は未確定</td></tr>
+    <tr><td>5</td><td>ドリンク/フードメニューの詳細</td><td>別途データ共有待ち</td></tr>
+    <tr><td>6</td><td>問い合わせ先（専用電話/メール/フォーム）</td><td>未確定</td></tr>
+    <tr><td>7</td><td>独自ドメイン取得の有無</td><td>未確定</td></tr>
+  </table>
+</section>
+
+<!-- ============================== -->
+<section>
+  <div class="demo-link">
+    <p style="margin-bottom: 8px; color: #999; font-size: 14px;">以下のボタンからデモLPをご確認いただけます</p>
+    <p style="margin-bottom: 16px; color: #777; font-size: 12px;">※ デモLPは構成・訴求ポイントの確認用です。画像貼り付け・最終デザインは本内容確定後に行います。</p>
+    <a href="./demo.html">デモLP を見る →</a>
+  </div>
+</section>
+
+</div>
+
+<footer>
+  <p>PLUM@ Space LP設計書｜Confidential｜2026.04</p>
+</footer>
+
+</body>
+</html>
