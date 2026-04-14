@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PLUM@ Space｜LP設計図（クライアント説明用）</title>
+<title>PLUM@ Space｜LP設計書（クライアント説明用）</title>
 <style>
   :root {
     --gold: #C9A84C;
@@ -60,6 +60,11 @@
   .source { background: #1a1a30; border-left: 3px solid var(--accent); padding: 12px 16px; margin: 12px 0; border-radius: 0 8px 8px 0; font-size: 13px; color: #aaa; }
   .source strong { color: var(--accent); }
 
+  /* Status badge */
+  .status-done { color: #4ade80; }
+  .status-wait { color: #facc15; }
+  .status-na { color: #888; }
+
   /* CTA link */
   .demo-link { display: block; text-align: center; margin: 40px 0; }
   .demo-link a { background: linear-gradient(135deg, var(--gold), #e6c35c); color: var(--darker); font-size: 18px; font-weight: bold; padding: 16px 48px; border-radius: 50px; text-decoration: none; letter-spacing: 1px; transition: transform 0.2s; display: inline-block; }
@@ -100,6 +105,7 @@
       <li><strong style="color: var(--gold);">訴求ポイント：</strong>掲載する利用シーン・設備情報・料金体系の方向性に過不足はないか</li>
       <li><strong style="color: var(--gold);">ページ構成：</strong>セクションの順序・構成は適切か</li>
       <li><strong style="color: var(--gold);">テキスト内容：</strong>キャッチコピーや説明文のトーン・表現は問題ないか</li>
+      <li><strong style="color: var(--gold);">料金情報：</strong>Party Planパンフレットの金額を掲載していますが、LP上の表記として問題ないか</li>
     </ul>
     <p style="font-size: 13px; color: #999; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 12px; line-height: 2;">
       <strong style="color: #ccc;">※ 画像・写真の貼り付け、配色・フォント等の最終デザインは、本内容ご確認後に別途制作いたします。</strong><br>
@@ -127,11 +133,11 @@
   <div class="cards">
     <div class="card">
       <h4>結婚式 二次会</h4>
-      <p>飲み放題＋フード付きコースで対応。着席100名まで可能。華やかな演出設備が強み。</p>
+      <p>高砂用ソファー完備。飲み放題＋フード付きコースで対応。着席100名まで可能。華やかなLED演出が強み。</p>
     </div>
     <div class="card">
       <h4>企業パーティー</h4>
-      <p>懇親会・周年パーティー・社内イベント等。飲み放題コースプランで対応。</p>
+      <p>懇親会・周年パーティー・社内イベント等。飲み放題コースプランで対応。200インチPJ×4でプレゼン可。</p>
     </div>
     <div class="card">
       <h4>撮影・ロケ</h4>
@@ -139,7 +145,7 @@
     </div>
     <div class="card">
       <h4>ライブ・クラブイベント</h4>
-      <p>アイドルライブ、DJイベント等。箱貸し（イベント用）プランで対応。ステージ4台完備。</p>
+      <p>アイドルライブ、DJイベント等。箱貸し（イベント用）プランで対応。ステージ5台完備。</p>
     </div>
     <div class="card">
       <h4>スクール利用</h4>
@@ -159,38 +165,70 @@
     <strong>録音データより：</strong>「時間貸しのバージョンと、イベント用の箱貸しと、飲み放題フード付きコース。3パターン準備してます」
   </div>
 
+  <h3>プランA: パーティープラン</h3>
   <table>
-    <tr>
-      <th>プラン名</th>
-      <th>想定用途</th>
-      <th>課金形態</th>
-      <th>備考</th>
-    </tr>
-    <tr>
-      <td><strong>時間貸しプラン</strong></td>
-      <td>撮影・ロケ・リハーサル</td>
-      <td>1時間あたり料金</td>
-      <td>ドリンク/フードなし</td>
-    </tr>
-    <tr>
-      <td><strong>イベント利用プラン</strong></td>
-      <td>ライブ・クラブイベント・PV</td>
-      <td>箱貸し（時間帯別）</td>
-      <td>音響・照明・ステージ込み</td>
-    </tr>
-    <tr>
-      <td><strong>パーティープラン</strong></td>
-      <td>結婚式二次会・企業パーティー</td>
-      <td>コース制（飲み放題+フード）</td>
-      <td>着席/立食選択可</td>
-    </tr>
+    <tr><th colspan="2">基本情報</th></tr>
+    <tr><td>想定用途</td><td>結婚式二次会・企業パーティー・懇親会</td></tr>
+    <tr><td>最低貸切金額</td><td><strong>&yen;300,000〜</strong></td></tr>
+    <tr><td>使用時間</td><td>合計3.5時間（搬入リハ30分＋開場30分＋本編2時間＋撤収30分）</td></tr>
   </table>
-  <p style="margin-top:12px; font-size:13px; color:#888;">※ 具体的な金額は別途データにて共有予定。曜日により対応可否あり（金曜の営業時間帯はNG）</p>
+  <table>
+    <tr><th>施設利用料</th><th>金額</th></tr>
+    <tr><td>会場使用料</td><td>&yen;30,000</td></tr>
+    <tr><td>DJブース使用料</td><td>&yen;20,000</td></tr>
+    <tr><td>DJ派遣料</td><td>&yen;20,000</td></tr>
+    <tr><td>プロジェクター使用料</td><td>&yen;10,000</td></tr>
+    <tr><td>VVIP利用料</td><td>&yen;50,000</td></tr>
+    <tr><td>ブース上下モニタ使用料</td><td>&yen;20,000（専門オペレータ別料金）</td></tr>
+  </table>
+  <table>
+    <tr><th>ドリンクコース</th><th>内容</th></tr>
+    <tr><td>&yen;3,000コース</td><td>BEER + COCKTAILS 6種 + SOFT DRINKS</td></tr>
+    <tr><td>&yen;3,500コース</td><td>上記 + WINE + 焼酎 + WHISKY</td></tr>
+  </table>
+
+  <h3>プランB: イベント利用（箱貸し）プラン</h3>
+  <table>
+    <tr><th colspan="2">基本情報</th></tr>
+    <tr><td>想定用途</td><td>ライブ・クラブイベント・パブリックビューイング</td></tr>
+    <tr><td>最低貸切金額</td><td><strong>&yen;200,000〜</strong></td></tr>
+    <tr><td>最低利用時間</td><td>本編3時間〜</td></tr>
+  </table>
+  <table>
+    <tr><th>項目</th><th>金額</th></tr>
+    <tr><td>搬入・リハーサル</td><td>&yen;25,000 / 時間</td></tr>
+    <tr><td>本編</td><td>&yen;50,000 / 時間</td></tr>
+    <tr><td>撤収</td><td>&yen;25,000 / 時間</td></tr>
+    <tr><td>プロジェクター</td><td>&yen;10,000</td></tr>
+    <tr><td>DJブース</td><td>&yen;20,000</td></tr>
+    <tr><td>VVIP</td><td>&yen;50,000</td></tr>
+  </table>
+
+  <h3>プランC: 撮影・時間貸しプラン</h3>
+  <table>
+    <tr><th>項目</th><th>金額</th></tr>
+    <tr><td>会場使用料</td><td>&yen;20,000 / 時間</td></tr>
+    <tr><td>照明オペレーター派遣料</td><td>&yen;20,000 / 日</td></tr>
+    <tr><td>最低利用時間</td><td>5時間〜</td></tr>
+  </table>
+
+  <h3>曜日別 貸切可能時間</h3>
+  <table>
+    <tr><th>曜日</th><th>利用可能時間</th></tr>
+    <tr><td>SUN</td><td>17:00 完全撤収まで可能</td></tr>
+    <tr><td>MON</td><td>1日可能</td></tr>
+    <tr><td>TUE</td><td>1日可能</td></tr>
+    <tr><td>WED</td><td>17:00 完全撤収まで可能</td></tr>
+    <tr><td>THU</td><td>20:00 完全撤収まで可能</td></tr>
+    <tr><td>FRI</td><td>17:00 完全撤収まで可能</td></tr>
+    <tr><td>SAT</td><td>20:00 完全撤収まで可能</td></tr>
+  </table>
 </section>
 
 <!-- ============================== -->
 <section>
   <h2><span class="num">3</span>訴求すべき設備・スペック</h2>
+  <p style="font-size:13px; color:#aaa; margin-bottom:16px;">※ 店舗情報PDF・録音データより正確な数値を反映</p>
   <div class="cards">
     <div class="card">
       <h4>映像設備</h4>
@@ -214,18 +252,22 @@
     <div class="card">
       <h4>ステージ・什器</h4>
       <ul>
-        <li>ステージ（1m50 × 高さ68cm）× 4台</li>
+        <li>ステージ台（W1,500 x D1,000 x H680mm）× <strong>5台</strong></li>
+        <li>ステージ用ステップ① × 2台</li>
+        <li>ステージ用ステップ② × 2台</li>
         <li>パーテーション（ステージ囲い可）</li>
-        <li>ハイテーブル・ソファー席</li>
+        <li>高砂用ソファー × 2台</li>
+        <li>ハイテーブル × 27台</li>
       </ul>
     </div>
     <div class="card">
       <h4>フロア構成</h4>
       <ul>
-        <li>メインフロア（立食350名/着席100名）</li>
-        <li>1階テラスフロア（屋外モニター付）</li>
-        <li>上階テラスフロア（貸切対応可）</li>
-        <li>VIPルーム（個室・カラオケ・カーテン付）</li>
+        <li>B1F メインフロア（立食350名 / 着席100名）</li>
+        <li>1F テラスバー / ラウンジ</li>
+        <li>VVIPルーム（個室・カラオケ・カーテン付）</li>
+        <li>総着席数: <strong>121席</strong></li>
+        <li>コインロッカー: <strong>200個</strong></li>
       </ul>
     </div>
   </div>
@@ -233,29 +275,35 @@
 
 <!-- ============================== -->
 <section>
-  <h2><span class="num">4</span>キャパシティ</h2>
+  <h2><span class="num">4</span>キャパシティ詳細</h2>
   <table>
+    <tr><th>エリア</th><th>席種</th><th>席数</th></tr>
+    <tr><td rowspan="2">B1F メインフロア</td><td>ハイチェア（赤）</td><td>38</td></tr>
+    <tr><td>VIPソファ（ブラウン）</td><td>29</td></tr>
+    <tr><td rowspan="2">1F テラスバー</td><td>ハイチェア（白）</td><td>26</td></tr>
+    <tr><td>ローソファ（ラタン）</td><td>12</td></tr>
+    <tr><td>VVIP</td><td>ローソファ（ブラウン）</td><td>16</td></tr>
+    <tr style="background: var(--card);"><td colspan="2"><strong>TOTAL</strong></td><td><strong>121席</strong></td></tr>
+  </table>
+  <table style="margin-top: 16px;">
     <tr><th>形式</th><th>収容人数</th><th>備考</th></tr>
     <tr><td>立食</td><td><strong>最大 350名</strong></td><td>メインフロア</td></tr>
-    <tr><td>着席</td><td><strong>最大 100名</strong></td><td>100名以上は要相談</td></tr>
+    <tr><td>着席</td><td><strong>最大 121名</strong></td><td>全エリア合計 / 100名以上は要相談</td></tr>
   </table>
-  <div class="source">
-    <strong>録音データより：</strong>「カーテンがあるので控室として使ったりもできますのでプライバシーも守れます」
-  </div>
 </section>
 
 <!-- ============================== -->
 <section>
   <h2><span class="num">5</span>LP ページ構成（ワイヤーフレーム）</h2>
-  <p>以下の構成でLPを制作します。スクロール型の1ページ構成です。</p>
+  <p>以下の構成でLPを制作します。スクロール型の1ページ構成（全9セクション）です。</p>
 
   <div class="wireframe">
     <div class="wf-section wf-hero">
       <span class="wf-label">SECTION 01</span>
       <h5>PLUM@ Space</h5>
       <p>銀座・裏コリドーのプレミアムイベントスペース</p>
-      <p style="font-size:11px; color:#666; margin-top:8px;">フルスクリーン背景画像 + キャッチコピー + CTAボタン</p>
-      <span class="wf-cta">お問い合わせ・空き状況を確認</span>
+      <p style="font-size:11px; color:#666; margin-top:8px;">フルスクリーン背景 + キャッチコピー + スペック数字（350名/200"x4/5STAGES）+ CTAボタン</p>
+      <span class="wf-cta">空き状況を確認する</span>
     </div>
     <div class="wf-section">
       <span class="wf-label">SECTION 02</span>
@@ -265,17 +313,17 @@
     <div class="wf-section">
       <span class="wf-label">SECTION 03</span>
       <h5>設備紹介</h5>
-      <p>写真ギャラリー＋主要設備リスト。200インチプロジェクター、LEDパネル、ステージ等をビジュアルで訴求</p>
+      <p>4カテゴリのカード（映像/音響/ステージ・演出/VIP・その他）。ステージ5台、ハイテーブル27台等の正確なスペックを掲載</p>
     </div>
     <div class="wf-section">
       <span class="wf-label">SECTION 04</span>
-      <h5>フロアマップ</h5>
-      <p>メインフロア / テラス / VIPルーム の構成図。キャパシティ情報も併記</p>
+      <h5>フロアマップ &amp; キャパシティ</h5>
+      <p>B1Fメインフロア / 1Fテラスバー / VVIPルーム の3フロアカード + 立食350名/着席121席の数字</p>
     </div>
     <div class="wf-section">
-      <span class="wf-label">SECTION 05</span>
+      <span class="wf-label">SECTION 05 ★</span>
       <h5>料金プラン</h5>
-      <p>3プラン（時間貸し/イベント利用/パーティー）をタブまたはカード切替で表示</p>
+      <p>タブ切替で3プラン表示。具体的な金額を掲載（パーティー ¥300,000〜 / 箱貸し ¥200,000〜 / 時間貸し ¥20,000/h）。ドリンク2コース詳細 + 曜日別対応時間テーブル</p>
     </div>
     <div class="wf-section">
       <span class="wf-label">SECTION 06</span>
@@ -285,12 +333,17 @@
     <div class="wf-section">
       <span class="wf-label">SECTION 07</span>
       <h5>アクセス</h5>
-      <p>Google Map埋め込み＋住所・最寄駅情報。〒100-0011 東京都千代田区内幸町1-6-5 裏コリドー内</p>
+      <p>Google Map埋め込み＋住所・最寄駅情報。銀座C2出口から徒歩5分・新橋銀座口から徒歩3分</p>
     </div>
     <div class="wf-section" style="background: rgba(233,69,96,0.1);">
       <span class="wf-label">SECTION 08</span>
-      <h5>お問い合わせ / 空き状況確認</h5>
-      <p>フォーム（お名前/連絡先/利用目的/希望日時/人数）+ 電話番号表示</p>
+      <h5>お問い合わせ / CTA</h5>
+      <p>電話番号（タップ発信）+ お問い合わせフォームボタン + 資料ダウンロードボタン</p>
+    </div>
+    <div class="wf-section">
+      <span class="wf-label">SECTION 09</span>
+      <h5>フッター</h5>
+      <p>ブランドロゴ + Instagram(@plum_ginza) + コピーライト</p>
     </div>
   </div>
 </section>
@@ -301,7 +354,7 @@
   <ul>
     <li><strong>トーン：</strong>高級感・洗練されたイベントスペース（クラブ感を排除）</li>
     <li><strong>カラー：</strong>ブラック × ゴールドをベースに、清潔感のあるホワイトをアクセントに</li>
-    <li><strong>フォント：</strong>英語はセリフ系、日本語はゴシック系で上品さを演出</li>
+    <li><strong>フォント：</strong>英語はセリフ系（Cormorant Garamond）、日本語はゴシック系（Noto Sans JP）で上品さを演出</li>
     <li><strong>写真：</strong>イベント設営時の写真を中心に（クラブ営業時の写真は使用しない）</li>
     <li><strong>レスポンシブ：</strong>スマートフォンファースト設計</li>
   </ul>
@@ -316,13 +369,15 @@
   <h2><span class="num">7</span>残確認事項</h2>
   <table>
     <tr><th>#</th><th>確認事項</th><th>ステータス</th></tr>
-    <tr><td>1</td><td>各プランの具体的な料金</td><td>別途データ共有待ち</td></tr>
-    <tr><td>2</td><td>デザイン参考サイト</td><td>クライアントから共有待ち</td></tr>
-    <tr><td>3</td><td>イベント設営時の写真素材</td><td>未取得</td></tr>
-    <tr><td>4</td><td>対応可能曜日・時間帯の詳細</td><td>金曜NG以外は未確定</td></tr>
-    <tr><td>5</td><td>ドリンク/フードメニューの詳細</td><td>別途データ共有待ち</td></tr>
-    <tr><td>6</td><td>問い合わせ先（専用電話/メール/フォーム）</td><td>未確定</td></tr>
-    <tr><td>7</td><td>独自ドメイン取得の有無</td><td>未確定</td></tr>
+    <tr><td>1</td><td>各プランの具体的な料金</td><td class="status-done">&#9745; Party Plan PDFより反映済</td></tr>
+    <tr><td>2</td><td>デザイン参考サイト</td><td class="status-wait">&#9744; クライアントから共有待ち</td></tr>
+    <tr><td>3</td><td>イベント設営時の写真素材</td><td class="status-wait">&#9744; 未取得</td></tr>
+    <tr><td>4</td><td>対応可能曜日・時間帯の詳細</td><td class="status-done">&#9745; Party Plan PDFより反映済</td></tr>
+    <tr><td>5</td><td>ドリンクメニューの詳細</td><td class="status-done">&#9745; Party Plan PDFより反映済</td></tr>
+    <tr><td>6</td><td>フードメニュー（ビュッフェ）の詳細</td><td class="status-wait">&#9744; Party Plan PDF「データ待ち」</td></tr>
+    <tr><td>7</td><td>問い合わせ先（専用電話/メール/フォーム）</td><td class="status-wait">&#9744; 未確定</td></tr>
+    <tr><td>8</td><td>独自ドメイン取得の有無</td><td class="status-wait">&#9744; 未確定</td></tr>
+    <tr><td>9</td><td>LP上の料金掲載可否の最終確認</td><td class="status-wait">&#9744; クライアント確認待ち</td></tr>
   </table>
 </section>
 
